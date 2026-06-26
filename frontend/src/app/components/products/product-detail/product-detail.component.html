@@ -1,0 +1,117 @@
+<section class="mx-auto mt-8 max-w-5xl space-y-6">
+  <a
+    routerLink="/"
+    class="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 shadow-sm transition hover:border-slate-950 hover:bg-slate-200 hover:text-slate-950 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-700/15"
+  >
+    Back to shop
+  </a>
+
+  <div *ngIf="isLoading()" class="rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-500">
+    Loading product...
+  </div>
+
+  <div *ngIf="!isLoading() && errorMessage()" class="rounded-xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-600">
+    {{ errorMessage() }}
+  </div>
+
+  <div *ngIf="!isLoading() && product() as item" class="grid gap-8 lg:grid-cols-2">
+    <div class="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
+      <img
+        [src]="item.ImagePath"
+        [alt]="item.Name"
+        class="h-full w-full object-contain"
+      />
+    </div>
+
+    <div class="space-y-5">
+      <div>
+        <h1 class="text-3xl font-semibold text-slate-900">{{ item.Name }}</h1>
+        <p class="mt-2 text-sm text-slate-500">SKU: {{ item.SerialNumber }}</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <span *ngIf="item.Brand" class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">
+          Brand: {{ item.Brand }}
+        </span>
+        <span *ngIf="item.Category" class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">
+          Category: {{ item.Category }}
+        </span>
+      </div>
+
+      <ng-container *ngIf="item.IsActive !== false; else inactiveProductNotice">
+        <div>
+          <ng-container *ngIf="item.DiscountPercentage > 0; else regularPrice">
+            <p class="text-sm text-slate-500 line-through">
+              {{ item.Price | currency:'USD' }}
+            </p>
+            <p class="text-3xl font-bold text-red-600">
+              {{ getDiscountedPrice(item) | currency:'USD' }}
+            </p>
+            <p class="text-xs font-semibold text-rose-500">Save {{ item.DiscountPercentage }}%</p>
+          </ng-container>
+          <ng-template #regularPrice>
+            <p class="text-3xl font-bold text-slate-900">
+              {{ item.Price | currency:'USD' }}
+            </p>
+          </ng-template>
+        </div>
+
+        <div class="rounded-xl border border-slate-300 bg-slate-50/60 p-4 text-sm text-slate-600">
+          <div class="flex items-center justify-between">
+            <span>Stock</span>
+            <span class="font-semibold" [class.text-rose-600]="item.StockQuantity === 0">
+              {{ item.StockQuantity }}
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          (click)="addToCart(item)"
+          [disabled]="item.StockQuantity === 0"
+          class="w-full rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+        >
+          {{ item.StockQuantity === 0 ? 'Out of stock' : 'Add to cart' }}
+        </button>
+      </ng-container>
+
+      <ng-template #inactiveProductNotice>
+        <div class="rounded-xl border border-slate-300 bg-white p-4 text-sm text-rose-600 shadow-sm">
+          This product is no longer part of our offer.
+        </div>
+      </ng-template>
+
+      <div *ngIf="isLoggedIn()" class="space-y-2">
+        <button
+          type="button"
+          (click)="toggleAlertSubscription(item.Id)"
+          [disabled]="isSubscribingToAlerts() || isUnsubscribingFromAlerts() || isCheckingAlertSubscription()"
+          class="w-full rounded-lg border border-sky-500 bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-700 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          <ng-container *ngIf="isAlertSubscribed(); else alertActionState">
+            Turn off alerts
+          </ng-container>
+          <ng-template #alertActionState>
+            {{ isSubscribingToAlerts() || isUnsubscribingFromAlerts() || isCheckingAlertSubscription() ? 'Updating alert...' : 'Turn on sale and stock alerts' }}
+          </ng-template>
+        </button>
+
+        <p *ngIf="subscribeSuccessMessage()"
+           class="text-sm font-medium"
+           [class.text-emerald-600]="!subscribeSuccessIsDeactivated()"
+           [class.text-rose-600]="subscribeSuccessIsDeactivated()">
+          {{ subscribeSuccessMessage() }}
+        </p>
+
+        <p *ngIf="subscribeErrorMessage()" class="text-sm font-medium text-rose-600">
+          {{ subscribeErrorMessage() }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading() && product() as item" class="rounded-xl border border-slate-300 bg-slate-50/60 p-6 text-sm text-slate-600">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Description</p>
+    <p class="mt-2 whitespace-pre-line leading-relaxed text-slate-600">{{ item.Description }}</p>
+  </div>
+</section>

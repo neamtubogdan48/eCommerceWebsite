@@ -1,0 +1,26 @@
+/* Styles for the toast notification component */
+.toast-slide-down {
+  animation: toast-slide-down 3s ease forwards;
+}
+
+@keyframes toast-slide-down {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+
+  10% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+}

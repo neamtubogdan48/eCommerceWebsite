@@ -1,0 +1,505 @@
+<section class="space-y-6">
+  <header class="space-y-4">
+    <div>
+      <h1 class="text-2xl font-semibold text-slate-900">Admin Dashboard</h1>
+      <p class="text-sm text-slate-500">Manage products and orders</p>
+    </div>
+
+    
+  </header>
+
+  <button
+    type="button"
+    class="w-full text-left bg-slate-100 hover:bg-slate-200 p-4 rounded-lg flex justify-between font-bold"
+    (click)="toggleProducts()"
+    [attr.aria-expanded]="isProductsOpen()"
+  >
+    <div>Manage Products</div>
+    <div>{{ isProductsOpen() ? '−' : '+' }}</div>
+  </button>
+
+  <div *ngIf="isProductsOpen()">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <input
+          type="text"
+          placeholder="Search products..."
+          (input)="onSearchInput($event)"
+          class="w-full md:w-[16.25rem] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-amber-400 focus:outline-none"
+        />
+      </div>
+
+      <div class="ml-auto flex flex-wrap items-end gap-3">
+        <div class="flex items-center gap-2">
+          <label for="admin-brand-select" class="text-sm font-medium text-slate-600">Brand</label>
+          <select
+            id="admin-brand-select"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-amber-400 focus:outline-none"
+            (change)="onBrandChange($event)"
+          >
+            <option value="" [selected]="selectedBrand() === ''">All brands</option>
+            <option *ngFor="let brand of brandOptions()" [value]="brand" [selected]="brand === selectedBrand()">{{ brand }}</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="admin-category-select" class="text-sm font-medium text-slate-600">Category</label>
+          <select
+            id="admin-category-select"
+            class="w-48 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-amber-400 focus:outline-none whitespace-normal"
+            (change)="onCategoryChange($event)"
+          >
+            <option value="" [selected]="selectedCategory() === ''">All categories</option>
+            <option *ngFor="let category of categoryOptions()" [value]="category" [selected]="category === selectedCategory()">{{ category }}</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="admin-sort-select" class="text-sm font-medium text-slate-600">Sort by</label>
+          <select
+            id="admin-sort-select"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-amber-400 focus:outline-none"
+            (change)="onSortChange($event)"
+          >
+            <option *ngFor="let option of sortOptions" [value]="option.value" [selected]="option.value === selectedSort()">{{ option.label }}</option>
+          </select>
+        </div>
+
+        <a
+          routerLink="/admin/products/new"
+          class="self-end rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+        >
+          Add product
+        </a>
+      </div>
+    </div>
+
+    <div class="px-4 pt-4">
+    </div>
+    <div *ngIf="isLoading()" class="rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-500">
+      Loading products...
+    </div>
+
+    <div *ngIf="!isLoading() && products().length === 0" class="rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-500">
+      No products available
+    </div>
+
+    <div *ngIf="!isLoading() && products().length > 0" class="overflow-hidden rounded-2xl border border-slate-300 bg-white">
+      <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <tr>
+          <th class="px-6 py-4">Image</th>
+          <th class="px-6 py-4">Name</th>
+          <th class="px-6 py-4">Price</th>
+          <th class="px-6 py-4">Discount</th>
+          <th class="px-6 py-4">Stock</th>
+          <th class="px-6 py-4">Status</th>
+          <th class="px-6 py-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr *ngFor="let product of products()">
+          <td class="px-6 py-4">
+            <img
+              [src]="product.ImagePath"
+              [alt]="product.Name"
+              class="h-12 w-12 rounded-lg border border-slate-300 bg-slate-50 object-contain p-1"
+            />
+          </td>
+          <td class="px-6 py-4">
+            <a
+              [routerLink]="['/product', seoService.buildProductSlug(product.Id, product.Name)]"
+              class="font-semibold text-slate-900 transition hover:text-slate-900 hover:underline"
+            >
+              {{ product.Name }}
+            </a>
+            <div class="text-xs font-semibold text-slate-700">{{ product.Brand }}</div>
+            <div class="text-xs text-slate-500">SKU: {{ product.SerialNumber }}</div>
+          </td>
+          <td class="px-6 py-4">
+            <div class="font-semibold text-slate-900">{{ product.Price | currency:'USD' }}</div>
+          </td>
+          <td class="px-6 py-4">
+            <div class="text-sm text-slate-700">{{ product.DiscountPercentage }}%</div>
+          </td>
+          <td class="px-6 py-4">
+            <div class="text-sm text-slate-700">{{ product.StockQuantity }}</div>
+          </td>
+          <td class="px-6 py-4">
+            <span
+              class="rounded-full px-3 py-1 text-xs font-semibold"
+              [class.bg-emerald-100]="product.IsActive"
+              [class.text-emerald-700]="product.IsActive"
+              [class.bg-slate-100]="!product.IsActive"
+              [class.text-slate-600]="!product.IsActive"
+            >
+              {{ product.IsActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="px-6 py-4 text-right">
+            <div class="flex items-center justify-end gap-3">
+              <a
+                [routerLink]="['/admin/products', product.Id]"
+                [state]="{ product: product }"
+                  class="rounded-lg border border-slate-700 bg-white px-3 py-1 text-xs font-semibold text-slate-900 transition hover:border-slate-950 hover:bg-slate-200 hover:text-slate-950 hover:shadow-sm"
+              >
+                Edit
+              </a>
+              <button
+                type="button"
+                (click)="toggleProductStatus(product)"
+                class="rounded-lg border border-slate-700 bg-white px-3 py-1 text-xs font-semibold text-rose-600 shadow-sm transition hover:border-slate-950 hover:bg-slate-200 hover:text-rose-700 hover:shadow-sm"
+              >
+                {{ product.IsActive ? 'Disable' : 'Enable' }}
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+    
+    <app-pagination
+      *ngIf="!isLoading() && products().length > 0"
+      [currentPage]="productsPageNumber()"
+      [totalItems]="productsTotalItems()"
+      [pageSize]="productsPageSize"
+      (pageChanged)="onProductsPageChanged($event)"
+    ></app-pagination>
+  </div>
+
+  <button
+    type="button"
+    class="w-full text-left bg-slate-100 hover:bg-slate-200 p-4 rounded-lg flex justify-between font-bold"
+    (click)="toggleOrders()"
+    [attr.aria-expanded]="isOrdersOpen()"
+  >
+    <div>Manage Orders</div>
+    <div>{{ isOrdersOpen() ? '−' : '+' }}</div>
+  </button>
+
+  <div *ngIf="isOrdersOpen()">
+    <div *ngIf="isOrdersLoading()" class="rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-500">
+      Loading orders...
+    </div>
+
+    <div *ngIf="!isOrdersLoading() && orders().length === 0" class="rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-500">
+      No orders available
+    </div>
+
+    <div *ngIf="!isOrdersLoading() && orders().length > 0" class="overflow-hidden rounded-2xl border border-slate-300 bg-white p-4">
+      <div class="flex flex-col md:flex-row md:items-center gap-3 mb-4 justify-between">
+        <div class="flex items-center gap-3">
+          <input type="text" placeholder="Search orders by id or client..." class="w-full md:w-[16.25rem] rounded-lg border border-slate-300 px-2 py-1 text-sm focus:border-amber-400" (input)="ordersSearch.set($any($event.target).value || '')" />
+        </div>
+        <div class="flex items-center gap-1">
+          <label for="orders-sort-select" class="text-sm text-slate-600 font-medium">Sort by</label>
+          <select id="orders-sort-select" class="rounded-lg border border-slate-300 px-2 py-1 text-sm" (change)="onOrdersSortChange($event)">
+            <option *ngFor="let option of ordersSortOptions" [value]="option.value" [selected]="option.value === selectedOrdersSort()">{{ option.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <table class="w-full text-left text-sm">
+        <colgroup>
+          <col style="width:9%" />
+          <col style="width:20%" />
+          <col style="width:19%" />
+          <col style="width:18%" />
+          <col style="width:10%" />
+          <col style="width:8%" />
+        </colgroup>
+        <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-6 py-3">Order ID</th>
+            <th class="px-6 py-3">Client (Email)</th>
+            <th class="px-6 py-3">Order Date</th>
+            <th class="px-6 py-3">Payment Method</th>
+            <th class="px-6 py-3 text-right">Total</th>
+            <th class="px-6 py-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <ng-container *ngFor="let order of filteredOrders()">
+            <tr>
+              <td class="px-6 py-4">{{ order.Id }}</td>
+              <td class="px-6 py-4">{{ order.UserEmail }}</td>
+              <td class="px-6 py-4">{{ order.OrderDate | date:'short' }}</td>
+              <td class="px-6 py-4">{{ order.PaymentMethod }}</td>
+              <td class="px-6 py-4 text-right">{{ order.TotalAmount | currency:'USD' }}</td>
+              <td class="px-6 py-4">
+                <button type="button" class="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-slate-300 shadow text-slate-700 hover:bg-slate-50 hover:border-slate-400 ring-1 ring-slate-50 transition" (click)="toggleOrderExpand(order.Id)">
+                  <svg class="w-4 h-4 transition-transform" [class.rotate-45]="isOrderExpanded(order.Id)" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="isOrderExpanded(order.Id)">
+              <td colspan="6" class="bg-slate-50 px-6 py-4">
+                <div *ngIf="!orderDetails()[order.Id]" class="text-sm text-slate-500">Loading items...</div>
+                <div *ngIf="orderDetails()[order.Id]">
+                  <div class="mb-4">
+                    <h4 class="text-sm font-semibold text-slate-700 mb-2">Customer Info</h4>
+                    <div class="text-sm text-slate-600">Name: {{ orderDetails()[order.Id].CustomerName || order.UserEmail }}</div>
+                    <div class="text-sm text-slate-600">Phone: {{ orderDetails()[order.Id].CustomerPhone || '-' }}</div>
+                    <div class="text-sm text-slate-600">Address: {{ orderDetails()[order.Id].ShippingAddress }}</div>
+                  </div>
+                  <table class="w-full table-auto text-left text-sm">
+                    <colgroup>
+                      <col style="width:25%" />
+                      <col style="width:6%" />
+                      <col style="width:19%" />
+                      <col style="width:22%" />
+                      <col style="width:6%" />
+                      <col style="width:10%" />
+                    </colgroup>
+                    <thead class="text-xs uppercase font-semibold text-slate-500">
+                      <tr>
+                        <th class="pl-0 pr-3 py-2">Product</th>
+                        <th class="px-3 py-2"></th>
+                        <th class="px-3 py-2">Brand</th>
+                        <th class="px-3 py-2 text-left">Quantity</th>
+                        <th class="px-3 py-2 text-right">Price</th>
+                        <th class="px-3 py-2"></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      <tr *ngFor="let item of orderDetails()[order.Id].Items">
+                        <td class="pl-0 pr-3 py-2">
+                          <a
+                            [routerLink]="['/product', seoService.buildProductSlug(item.ProductId, item.ProductName)]"
+                            class="font-medium text-slate-900 transition hover:text-slate-700 hover:underline"
+                          >
+                            {{ item.ProductName }}
+                          </a>
+                        </td>
+                        <td class="px-3 py-2"></td>
+                        <td class="px-3 py-2">{{ item.Brand }}</td>
+                        <td class="px-3 py-2 text-left">{{ item.Quantity }}</td>
+                        <td class="px-3 py-2 text-right">{{ item.UnitPriceAtPurchase | currency:'USD' }}</td>
+                        <td class="px-3 py-2"></td>
+                      </tr>
+                      <tr *ngIf="orderDetails()[order.Id].PromoCodeApplied && getOrderDiscountAmount(order.Id) > 0">
+                        <td class="pl-0 pr-3 py-2 font-medium text-emerald-700">
+                          <div class="flex items-center gap-2">
+                            <span>Promo Code</span>
+                            <span class="text-sm font-medium text-emerald-700">{{ orderDetails()[order.Id].PromoCodeApplied }}</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2"></td>
+                        <td class="px-3 py-2"></td>
+                        <td class="px-3 py-2 text-center"></td>
+                        <td class="px-3 py-2 text-right font-semibold text-emerald-700">-{{ getOrderDiscountAmount(order.Id) | currency:'USD' }}</td>
+                        <td class="px-3 py-2"></td>
+                      </tr>
+                      <tr>
+                        <td class="pl-0 pr-3 py-2 font-medium text-slate-900">Shipping cost</td>
+                        <td class="px-3 py-2"></td>
+                        <td class="px-3 py-2"></td>
+                        <td class="px-3 py-2 text-center"></td>
+                        <td class="px-3 py-2 text-right text-slate-900">{{ orderDetails()[order.Id].ShippingCost === 0 ? 'Free' : (orderDetails()[order.Id].ShippingCost | currency:'USD') }}</td>
+                        <td class="px-3 py-2"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+    
+      <app-pagination
+        *ngIf="!isOrdersLoading() && orders().length > 0"
+        [currentPage]="ordersPageNumber()"
+        [totalItems]="ordersTotalItems()"
+        [pageSize]="ordersPageSize"
+        (pageChanged)="onOrdersPageChanged($event)"
+      ></app-pagination>
+  </div>
+
+  <button
+    type="button"
+    class="w-full text-left bg-slate-100 hover:bg-slate-200 p-4 rounded-lg flex justify-between font-bold"
+    (click)="togglePromoCodes()"
+    [attr.aria-expanded]="isPromoCodesOpen()"
+  >
+    <div>Manage Promo Codes</div>
+    <div>{{ isPromoCodesOpen() ? '−' : '+' }}</div>
+  </button>
+
+  <div *ngIf="isPromoCodesOpen()">
+    <div class="flex flex-col md:flex-row md:items-center gap-3 mb-4 justify-between">
+      <div class="flex items-center gap-3">
+        <input 
+          type="text" 
+          placeholder="Search promo codes by id or code..." 
+          class="w-full md:w-[16.25rem] rounded-lg border border-slate-300 px-2 py-1 text-sm focus:border-amber-400 focus:outline-none" 
+          (input)="promoCodesSearch.set($any($event.target).value || '')" 
+        />
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1">
+          <label for="promo-sort-select" class="text-sm text-slate-600 font-medium">Sort by</label>
+          <select 
+            id="promo-sort-select" 
+            class="rounded-lg border border-slate-300 px-2 py-1 text-sm focus:border-amber-400 focus:outline-none" 
+            (change)="onPromoCodesSortChange($event)"
+          >
+            <option *ngFor="let option of promoCodesSortOptions" [value]="option.value" [selected]="option.value === selectedPromoCodesSort()">{{ option.label }}</option>
+          </select>
+        </div>
+        <a
+          routerLink="/admin/promo-codes/new"
+          class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+        >
+          Add promo code
+        </a>
+      </div>
+    </div>
+
+    <div *ngIf="isPromoCodesLoading()" class="rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-500">
+      Loading promo codes...
+    </div>
+
+    <div *ngIf="!isPromoCodesLoading() && promoCodes().length === 0" class="rounded-xl border border-slate-300 bg-white p-6 text-sm text-slate-500">
+      No promo codes available
+    </div>
+
+    <div *ngIf="!isPromoCodesLoading() && promoCodes().length > 0" class="overflow-hidden rounded-2xl border border-slate-300 bg-white">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-6 py-3">ID</th>
+            <th class="px-6 py-3">Code</th>
+            <th class="px-6 py-3">Discount %</th>
+            <th class="px-6 py-3">Expiry Date</th>
+            <th class="px-6 py-3">Can Cumulate</th>
+            <th class="px-6 py-3">Status</th>
+            <th class="px-6 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr *ngFor="let promoCode of filteredPromoCodes()">
+            <td class="px-6 py-4">{{ promoCode.Id }}</td>
+            <td class="px-6 py-4 font-semibold text-slate-900">{{ promoCode.Code }}</td>
+            <td class="px-6 py-4">{{ promoCode.DiscountPercentage }}%</td>
+            <td class="px-6 py-4">{{ promoCode.ExpiryDate | date:'short' }}</td>
+            <td class="px-6 py-4">
+              <span class="rounded-full px-2 py-1 text-xs font-semibold"
+                [class.bg-emerald-100]="promoCode.CanCumulate"
+                [class.text-emerald-700]="promoCode.CanCumulate"
+                [class.bg-slate-100]="!promoCode.CanCumulate"
+                [class.text-slate-600]="!promoCode.CanCumulate"
+              >
+                {{ promoCode.CanCumulate ? 'Yes' : 'No' }}
+              </span>
+            </td>
+            <td class="px-6 py-4">
+              <span
+                class="rounded-full px-3 py-1 text-xs font-semibold"
+                [class.bg-emerald-100]="promoCode.IsActive"
+                [class.text-emerald-700]="promoCode.IsActive"
+                [class.bg-slate-100]="!promoCode.IsActive"
+                [class.text-slate-600]="!promoCode.IsActive"
+              >
+                {{ promoCode.IsActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <div class="flex items-center justify-end gap-3">
+                <a
+                  [routerLink]="['/admin/promo-codes', promoCode.Id]"
+                  [state]="{ promoCode: promoCode }"
+                  class="rounded-lg border border-slate-700 bg-white px-3 py-1 text-xs font-semibold text-slate-900 transition hover:border-slate-950 hover:bg-slate-200 hover:text-slate-950 hover:shadow-sm"
+                >
+                  Edit
+                </a>
+                <button
+                  type="button"
+                  (click)="togglePromoCodeStatus(promoCode)"
+                  class="rounded-lg border border-slate-700 bg-white px-3 py-1 text-xs font-semibold text-rose-600 shadow-sm transition hover:border-slate-950 hover:bg-slate-200 hover:text-rose-700 hover:shadow-sm"
+                >
+                  {{ promoCode.IsActive ? 'Disable' : 'Enable' }}
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination
+      *ngIf="!isPromoCodesLoading() && promoCodes().length > 0"
+      [currentPage]="promoCodesPageNumber()"
+      [totalItems]="promoCodesTotalItems()"
+      [pageSize]="promoCodesPageSize"
+      (pageChanged)="onPromoCodesPageChanged($event)"
+    ></app-pagination>
+  </div>
+
+  <button
+    type="button"
+    class="w-full text-left bg-slate-100 hover:bg-slate-200 p-4 rounded-lg flex justify-between font-bold"
+    (click)="toggleUnitTests()"
+    [attr.aria-expanded]="isUnitTestsOpen()"
+  >
+    <div>Unit Testing Reports</div>
+    <div>{{ isUnitTestsOpen() ? '−' : '+' }}</div>
+  </button>
+
+  <div *ngIf="isUnitTestsOpen()" class="rounded-2xl border border-slate-300 bg-white p-4">
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <div class="text-sm text-slate-600">Test results</div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          (click)="loadUnitTestReports()"
+          class="rounded-lg border border-slate-700 bg-white px-3 py-1 text-xs font-semibold text-slate-900 transition hover:border-slate-950 hover:bg-slate-200 hover:text-slate-950 hover:shadow-sm"
+        >
+          Refresh Reports
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="isUnitTestsLoading()" class="rounded-xl border border-slate-300 bg-slate-50/60 p-4 text-sm text-slate-500">
+      Loading test reports...
+    </div>
+
+    <div *ngIf="!isUnitTestsLoading() && unitTestReports().length === 0" class="rounded-xl border border-slate-300 bg-slate-50/60 p-4 text-sm text-slate-500">
+      No test reports available.
+    </div>
+
+    <div *ngIf="!isUnitTestsLoading() && unitTestReports().length > 0" class="overflow-hidden rounded-2xl border border-slate-300">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-4 py-3">Test Suite</th>
+            <th class="px-4 py-3">Test Name</th>
+            <th class="px-4 py-3">Execution Time</th>
+            <th class="px-4 py-3">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr *ngFor="let test of unitTestReports()">
+            <td class="px-4 py-3 text-slate-700">{{ test.suite }}</td>
+            <td class="px-4 py-3 text-slate-700">{{ test.testName }}</td>
+            <td class="px-4 py-3 text-slate-700">{{ test.duration }} ms</td>
+            <td class="px-4 py-3">
+              <span
+                class="rounded-full px-3 py-1 text-xs font-semibold"
+                [class.bg-green-100]="test.status === 'Pass'"
+                [class.text-green-800]="test.status === 'Pass'"
+                [class.bg-red-100]="test.status === 'Fail'"
+                [class.text-red-800]="test.status === 'Fail'"
+              >
+                {{ test.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

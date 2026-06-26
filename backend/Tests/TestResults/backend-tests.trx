@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="24707671-ecaa-4ba6-9a2b-80b33c178446" name="Bogdan@BOGDAN 2026-05-15 07:08:37" runUser="BOGDAN\Bogdan" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-05-15T07:08:37.0985758+03:00" queuing="2026-05-15T07:08:37.0985763+03:00" start="2026-05-15T07:08:32.6533617+03:00" finish="2026-05-15T07:08:37.5516665+03:00" />
+  <TestSettings name="default" id="830fb0f1-9e77-42a2-843a-1469002b07a0">
+    <Deployment runDeploymentRoot="Bogdan_BOGDAN_2026-05-15_07_08_37" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9d5bc03e-8b80-4ccf-a72a-1730b7c7527e" testId="78809043-8c16-4650-d937-099e3cc9c8a8" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.ProductDisabled_ReturnsFail" computerName="BOGDAN" duration="00:00:00.7145693" startTime="2026-05-15T07:08:35.6526976+03:00" endTime="2026-05-15T07:08:35.6527187+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d5bc03e-8b80-4ccf-a72a-1730b7c7527e" />
+    <UnitTestResult executionId="9fc247ba-b82d-4d5e-b671-672971c28c2b" testId="b198712a-10f1-a571-0933-8a7ecbfede96" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.RaceCondition_OneSuccessOneFail" computerName="BOGDAN" duration="00:00:00.0048157" startTime="2026-05-15T07:08:35.6785542+03:00" endTime="2026-05-15T07:08:35.6785544+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9fc247ba-b82d-4d5e-b671-672971c28c2b" />
+    <UnitTestResult executionId="82812d3c-398e-4e49-aa0e-b7fea5cc0764" testId="386eede0-f9b4-46a6-a2a5-d7add44e1066" testName="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.RoleInjectionAtRegister_IgnoresInjectedRole" computerName="BOGDAN" duration="00:00:02.5326704" startTime="2026-05-15T07:08:37.4701843+03:00" endTime="2026-05-15T07:08:37.4701845+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82812d3c-398e-4e49-aa0e-b7fea5cc0764" />
+    <UnitTestResult executionId="0959b9f6-0a70-4e6f-bb29-b4f6a48a6399" testId="023345da-d983-9016-998b-bb54672a3a84" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.TotalAmountIsCalculatedFromDB" computerName="BOGDAN" duration="00:00:00.0047668" startTime="2026-05-15T07:08:35.6702280+03:00" endTime="2026-05-15T07:08:35.6702282+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0959b9f6-0a70-4e6f-bb29-b4f6a48a6399" />
+    <UnitTestResult executionId="621b6d85-3549-49d7-bc29-44d326d3f618" testId="778dc2be-5e3e-ab0a-cf59-5b740a0ef009" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.SuccessfulStockDecrease_VerifiesRepositoryCall" computerName="BOGDAN" duration="00:00:00.0086566" startTime="2026-05-15T07:08:35.6610487+03:00" endTime="2026-05-15T07:08:35.6610489+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="621b6d85-3549-49d7-bc29-44d326d3f618" />
+    <UnitTestResult executionId="754f0b1c-5703-465e-8c3a-8bc70c2dad0f" testId="544d67aa-ef3f-073a-466e-74ed2d33b420" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.OutOfStock_ReturnsFail" computerName="BOGDAN" duration="00:00:00.0011481" startTime="2026-05-15T07:08:35.6622077+03:00" endTime="2026-05-15T07:08:35.6622078+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="754f0b1c-5703-465e-8c3a-8bc70c2dad0f" />
+    <UnitTestResult executionId="85fb5139-d129-426f-935b-7ec6357b16f4" testId="e965e387-10bc-f786-71cc-6c6a610cdbe1" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.NegativeOrZeroQuantity_FailsValidation(quantity: 0)" computerName="BOGDAN" duration="00:00:00.0020680" startTime="2026-05-15T07:08:35.6644348+03:00" endTime="2026-05-15T07:08:35.6644349+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85fb5139-d129-426f-935b-7ec6357b16f4" />
+    <UnitTestResult executionId="0c62dd32-9b85-489b-9f3a-893684cd8a3a" testId="1857b9bc-f13b-384d-2deb-fbe6c73c7748" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.PromoCumulationAbuse_DoesNotDiscountAlreadyDiscountedItems" computerName="BOGDAN" duration="00:00:00.0033361" startTime="2026-05-15T07:08:35.6736933+03:00" endTime="2026-05-15T07:08:35.6736935+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c62dd32-9b85-489b-9f3a-893684cd8a3a" />
+    <UnitTestResult executionId="44c15eaf-7204-45e0-a663-2a8e89a7c8b6" testId="fdf670f1-065f-9ba5-968a-a3b075feb24f" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.NegativeOrZeroQuantity_FailsValidation(quantity: -5)" computerName="BOGDAN" duration="00:00:00.0009653" startTime="2026-05-15T07:08:35.6653953+03:00" endTime="2026-05-15T07:08:35.6653954+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44c15eaf-7204-45e0-a663-2a8e89a7c8b6" />
+    <UnitTestResult executionId="b2ee8570-b6f4-45d6-b6a7-5f0e23245cfd" testId="266a4eeb-0998-f291-a964-05dcedd97080" testName="ECommerceWebsite.Tests.Services.OrderServiceTests.InvalidPromoCode_DoesNotApplyDiscount" computerName="BOGDAN" duration="00:00:00.0022085" startTime="2026-05-15T07:08:35.6809424+03:00" endTime="2026-05-15T07:08:35.6809425+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2ee8570-b6f4-45d6-b6a7-5f0e23245cfd" />
+    <UnitTestResult executionId="e9f26cf5-e88b-420a-b187-bc5ff2a9a5dd" testId="63d27c6e-eefb-085d-9fe8-d99fb0f7be0a" testName="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.IDOR_Orders_ReturnsForbiddenOrNotFound" computerName="BOGDAN" duration="00:00:00.0227296" startTime="2026-05-15T07:08:37.4935120+03:00" endTime="2026-05-15T07:08:37.4935121+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e9f26cf5-e88b-420a-b187-bc5ff2a9a5dd" />
+    <UnitTestResult executionId="582192c5-49be-4be9-9730-7f94cbc04c7b" testId="11f57453-6030-5ccc-1620-cce008468196" testName="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.AdminRouteAccess_ReturnsForbidden" computerName="BOGDAN" duration="00:00:00.0036635" startTime="2026-05-15T07:08:37.4972505+03:00" endTime="2026-05-15T07:08:37.4972506+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="582192c5-49be-4be9-9730-7f94cbc04c7b" />
+    <UnitTestResult executionId="71baad9d-1cb0-47f3-b282-e7d97fe28781" testId="fdb1632e-80a8-78ba-709e-17aad24d891f" testName="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.MissingClaims_ReturnsUnauthorizedOrForbidden" computerName="BOGDAN" duration="00:00:00.0007863" startTime="2026-05-15T07:08:37.5004773+03:00" endTime="2026-05-15T07:08:37.5004774+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71baad9d-1cb0-47f3-b282-e7d97fe28781" />
+    <UnitTestResult executionId="3d627206-fe61-4f8b-9113-2e9f7393deae" testId="94fc6ee4-11ae-47e6-62be-9e68749a8f3a" testName="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.TokenValidation_ReturnsUnauthorizedForExpiredAndInvalidTokens" computerName="BOGDAN" duration="00:00:00.0022811" startTime="2026-05-15T07:08:37.4996225+03:00" endTime="2026-05-15T07:08:37.4996225+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d627206-fe61-4f8b-9113-2e9f7393deae" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.NegativeOrZeroQuantity_FailsValidation(quantity: 0)" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="e965e387-10bc-f786-71cc-6c6a610cdbe1">
+      <Execution id="85fb5139-d129-426f-935b-7ec6357b16f4" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="NegativeOrZeroQuantity_FailsValidation" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.MissingClaims_ReturnsUnauthorizedOrForbidden" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="fdb1632e-80a8-78ba-709e-17aad24d891f">
+      <Execution id="71baad9d-1cb0-47f3-b282-e7d97fe28781" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests" name="MissingClaims_ReturnsUnauthorizedOrForbidden" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.NegativeOrZeroQuantity_FailsValidation(quantity: -5)" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="fdf670f1-065f-9ba5-968a-a3b075feb24f">
+      <Execution id="44c15eaf-7204-45e0-a663-2a8e89a7c8b6" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="NegativeOrZeroQuantity_FailsValidation" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.TotalAmountIsCalculatedFromDB" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="023345da-d983-9016-998b-bb54672a3a84">
+      <Execution id="0959b9f6-0a70-4e6f-bb29-b4f6a48a6399" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="TotalAmountIsCalculatedFromDB" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.RaceCondition_OneSuccessOneFail" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="b198712a-10f1-a571-0933-8a7ecbfede96">
+      <Execution id="9fc247ba-b82d-4d5e-b671-672971c28c2b" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="RaceCondition_OneSuccessOneFail" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.RoleInjectionAtRegister_IgnoresInjectedRole" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="386eede0-f9b4-46a6-a2a5-d7add44e1066">
+      <Execution id="82812d3c-398e-4e49-aa0e-b7fea5cc0764" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests" name="RoleInjectionAtRegister_IgnoresInjectedRole" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.OutOfStock_ReturnsFail" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="544d67aa-ef3f-073a-466e-74ed2d33b420">
+      <Execution id="754f0b1c-5703-465e-8c3a-8bc70c2dad0f" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="OutOfStock_ReturnsFail" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.IDOR_Orders_ReturnsForbiddenOrNotFound" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="63d27c6e-eefb-085d-9fe8-d99fb0f7be0a">
+      <Execution id="e9f26cf5-e88b-420a-b187-bc5ff2a9a5dd" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests" name="IDOR_Orders_ReturnsForbiddenOrNotFound" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.ProductDisabled_ReturnsFail" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="78809043-8c16-4650-d937-099e3cc9c8a8">
+      <Execution id="9d5bc03e-8b80-4ccf-a72a-1730b7c7527e" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="ProductDisabled_ReturnsFail" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.TokenValidation_ReturnsUnauthorizedForExpiredAndInvalidTokens" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="94fc6ee4-11ae-47e6-62be-9e68749a8f3a">
+      <Execution id="3d627206-fe61-4f8b-9113-2e9f7393deae" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests" name="TokenValidation_ReturnsUnauthorizedForExpiredAndInvalidTokens" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests.AdminRouteAccess_ReturnsForbidden" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="11f57453-6030-5ccc-1620-cce008468196">
+      <Execution id="582192c5-49be-4be9-9730-7f94cbc04c7b" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Integration.SecurityIntegrationTests" name="AdminRouteAccess_ReturnsForbidden" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.SuccessfulStockDecrease_VerifiesRepositoryCall" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="778dc2be-5e3e-ab0a-cf59-5b740a0ef009">
+      <Execution id="621b6d85-3549-49d7-bc29-44d326d3f618" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="SuccessfulStockDecrease_VerifiesRepositoryCall" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.PromoCumulationAbuse_DoesNotDiscountAlreadyDiscountedItems" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="1857b9bc-f13b-384d-2deb-fbe6c73c7748">
+      <Execution id="0c62dd32-9b85-489b-9f3a-893684cd8a3a" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="PromoCumulationAbuse_DoesNotDiscountAlreadyDiscountedItems" />
+    </UnitTest>
+    <UnitTest name="ECommerceWebsite.Tests.Services.OrderServiceTests.InvalidPromoCode_DoesNotApplyDiscount" storage="d:\coding\projects\ecommercewebsite\backend\tests\bin\debug\net8.0\ecommercewebsite.tests.dll" id="266a4eeb-0998-f291-a964-05dcedd97080">
+      <Execution id="b2ee8570-b6f4-45d6-b6a7-5f0e23245cfd" />
+      <TestMethod codeBase="d:\Coding\Projects\eCommerceWebsite\backend\Tests\bin\Debug\net8.0\ECommerceWebsite.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ECommerceWebsite.Tests.Services.OrderServiceTests" name="InvalidPromoCode_DoesNotApplyDiscount" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="78809043-8c16-4650-d937-099e3cc9c8a8" executionId="9d5bc03e-8b80-4ccf-a72a-1730b7c7527e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b198712a-10f1-a571-0933-8a7ecbfede96" executionId="9fc247ba-b82d-4d5e-b671-672971c28c2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="386eede0-f9b4-46a6-a2a5-d7add44e1066" executionId="82812d3c-398e-4e49-aa0e-b7fea5cc0764" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="023345da-d983-9016-998b-bb54672a3a84" executionId="0959b9f6-0a70-4e6f-bb29-b4f6a48a6399" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="778dc2be-5e3e-ab0a-cf59-5b740a0ef009" executionId="621b6d85-3549-49d7-bc29-44d326d3f618" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="544d67aa-ef3f-073a-466e-74ed2d33b420" executionId="754f0b1c-5703-465e-8c3a-8bc70c2dad0f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e965e387-10bc-f786-71cc-6c6a610cdbe1" executionId="85fb5139-d129-426f-935b-7ec6357b16f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1857b9bc-f13b-384d-2deb-fbe6c73c7748" executionId="0c62dd32-9b85-489b-9f3a-893684cd8a3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fdf670f1-065f-9ba5-968a-a3b075feb24f" executionId="44c15eaf-7204-45e0-a663-2a8e89a7c8b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="266a4eeb-0998-f291-a964-05dcedd97080" executionId="b2ee8570-b6f4-45d6-b6a7-5f0e23245cfd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63d27c6e-eefb-085d-9fe8-d99fb0f7be0a" executionId="e9f26cf5-e88b-420a-b187-bc5ff2a9a5dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11f57453-6030-5ccc-1620-cce008468196" executionId="582192c5-49be-4be9-9730-7f94cbc04c7b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fdb1632e-80a8-78ba-709e-17aad24d891f" executionId="71baad9d-1cb0-47f3-b282-e7d97fe28781" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94fc6ee4-11ae-47e6-62be-9e68749a8f3a" executionId="3d627206-fe61-4f8b-9113-2e9f7393deae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="14" executed="14" passed="14" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.7+8f2703126a (64-bit .NET 8.0.24)&#xD;
+[xUnit.net 00:00:00.69]   Discovering: ECommerceWebsite.Tests&#xD;
+[xUnit.net 00:00:00.81]   Discovered:  ECommerceWebsite.Tests&#xD;
+[xUnit.net 00:00:00.82]   Starting:    ECommerceWebsite.Tests&#xD;
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]&#xD;
+      Failed to determine the https port for redirect.&#xD;
+[xUnit.net 00:00:03.41]   Finished:    ECommerceWebsite.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,6 @@
+<div
+  *ngIf="toastService.isVisible() && toastService.message()"
+  class="fixed top-0 left-1/2 z-[1000] mt-4 -translate-x-1/2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-xl toast-slide-down"
+>
+  {{ toastService.message() }}
+</div>

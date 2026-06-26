@@ -1,0 +1,21 @@
+# Backend (.NET / C#)
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.Development.json
+
+# Frontend (Angular / Node)
+node_modules/
+dist/
+.angular/
+npm-debug.log
+yarn-error.log
+
+# OS & Editor
+.vscode/
+.DS_Store
+Thumbs.db
